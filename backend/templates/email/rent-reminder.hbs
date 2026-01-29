@@ -1,0 +1,118 @@
+<!-- Rent Reminder Email - Financial Focus Design -->
+<div style="text-align: center; margin-bottom: 30px;">
+    <div style="display: inline-block; background: linear-gradient(135deg, #f0f4ff 0%, #e0e7ff 100%); padding: 25px 35px; border-radius: 50px; margin-bottom: 20px; border: 3px solid #6366f1;">
+        <span style="font-size: 56px;">💳</span>
+    </div>
+    <h2 style="color: #4338ca; font-size: 28px; margin: 0; font-weight: 700;">Rent Payment Reminder</h2>
+    <p style="color: #3730a3; font-size: 18px; margin: 10px 0 0 0; font-weight: 600;">Hello {{tenantName}}!</p>
+</div>
+
+<div style="background: linear-gradient(135deg, #f0f4ff 0%, #e0e7ff 100%); padding: 25px; border-radius: 16px; margin: 25px 0; border-left: 4px solid #6366f1;">
+    <p style="font-size: 16px; color: #3730a3; margin: 0; font-weight: 500;">📅 Just a friendly reminder that your rent payment is coming up. We're here to help you stay on track!</p>
+</div>
+
+<div style="background: white; border: 2px solid #6366f1; border-radius: 16px; padding: 25px; margin: 25px 0;">
+    <h3 style="color: #4338ca; font-size: 20px; margin: 0 0 20px 0; display: flex; align-items: center;">
+        <span style="background: #6366f1; color: white; width: 30px; height: 30px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin-right: 12px; font-size: 16px;">🏠</span>
+        Your Rental Details
+    </h3>
+    <div style="background: #f8fafc; border-radius: 12px; padding: 20px; border: 1px solid #e2e8f0;">
+        <div style="text-align: center; margin-bottom: 20px;">
+            <h4 style="color: #374151; font-size: 18px; margin: 0 0 10px 0; font-weight: 600;">{{property.address}}</h4>
+            <p style="color: #6b7280; margin: 0; font-size: 14px;">{{property.city}}, {{property.state}}</p>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+            <div style="text-align: center; background: white; padding: 15px; border-radius: 8px; border: 1px solid #e5e7eb;">
+                <span style="color: #6366f1; font-weight: 600; font-size: 14px;">MONTHLY RENT</span>
+                <p style="color: #374151; margin: 5px 0 0 0; font-size: 20px; font-weight: 700;">₹{{property.monthlyRent}}</p>
+            </div>
+            <div style="text-align: center; background: white; padding: 15px; border-radius: 8px; border: 1px solid #e5e7eb;">
+                <span style="color: #6366f1; font-weight: 600; font-size: 14px;">DUE DATE</span>
+                <p style="color: #374151; margin: 5px 0 0 0; font-size: 16px; font-weight: 600;">{{dueDate}}</p>
+            </div>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 15px;">
+            <div style="text-align: center; background: white; padding: 15px; border-radius: 8px; border: 1px solid #e5e7eb;">
+                <span style="color: #6366f1; font-weight: 600; font-size: 14px;">PAYMENT STATUS</span>
+                <p style="color: #374151; margin: 5px 0 0 0; font-size: 16px; font-weight: 600;">{{paymentStatus}}</p>
+            </div>
+            <div style="text-align: center; background: white; padding: 15px; border-radius: 8px; border: 1px solid #e5e7eb;">
+                <span style="color: #6366f1; font-weight: 600; font-size: 14px;">DAYS UNTIL DUE</span>
+                <p style="color: #374151; margin: 5px 0 0 0; font-size: 16px; font-weight: 600;">{{daysUntilDue}}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+{{#if (eq daysUntilDue 0)}}
+<div class="status-rejected">
+    <h3>⚠️ Payment Due Today</h3>
+    <p>Your rent payment is due today. Please make your payment as soon as possible to avoid late fees.</p>
+</div>
+{{else if (lt daysUntilDue 0)}}
+<div class="status-rejected">
+    <h3>🚨 Payment Overdue</h3>
+    <p>Your rent payment is {{math (multiply daysUntilDue -1)}} day(s) overdue. Please contact your property owner immediately.</p>
+</div>
+{{else}}
+<div class="status-pending">
+    <h3>📅 Upcoming Payment</h3>
+    <p>Your rent payment is due in {{daysUntilDue}} day(s). Please prepare your payment to avoid any late fees.</p>
+</div>
+{{/if}}
+
+<h3>Payment Options:</h3>
+<div style="background-color: #f8fafc; padding: 20px; border-radius: 8px; margin: 15px 0;">
+    <ul style="margin: 0;">
+        <li><strong>Online Payment:</strong> Use our secure payment portal</li>
+        <li><strong>UPI Transfer:</strong> Quick and instant payments</li>
+        <li><strong>Bank Transfer:</strong> Direct bank-to-bank transfer</li>
+        <li><strong>Card Payment:</strong> Credit or debit card payments</li>
+    </ul>
+</div>
+
+<div style="text-align: center; margin: 30px 0;">
+    <a href="#" class="button-primary">Make Payment Now</a>
+    <a href="#" class="button-secondary">View Payment History</a>
+</div>
+
+{{#if lateFeePolicy}}
+<h3>⚡ Late Fee Policy:</h3>
+<div style="background-color: #fef3c7; padding: 15px; border-radius: 8px; border-left: 4px solid #f59e0b;">
+    <p>{{lateFeePolicy}}</p>
+</div>
+{{/if}}
+
+<h3>Property Owner Contact:</h3>
+<div style="background-color: #f0f9ff; padding: 20px; border-radius: 8px; margin: 15px 0;">
+    <p><strong>Name:</strong> {{ownerName}}</p>
+    <p><strong>Email:</strong> {{ownerEmail}}</p>
+    <p><strong>Phone:</strong> {{ownerPhone}}</p>
+</div>
+
+<div class="divider"></div>
+
+<h3>Having Payment Issues?</h3>
+<p>If you're experiencing financial difficulties or have questions about your payment:</p>
+
+<ul>
+    <li>Contact your property owner immediately to discuss options</li>
+    <li>Our support team can provide guidance on payment plans</li>
+    <li>Don't wait until the last minute - early communication is key</li>
+    <li>Keep records of all payment communications</li>
+</ul>
+
+<div style="text-align: center; margin: 20px 0;">
+    <a href="mailto:{{ownerEmail}}" class="button-secondary">Contact Property Owner</a>
+    <a href="#" class="button-secondary">Contact Support</a>
+</div>
+
+<p>Thank you for being a responsible tenant. We appreciate your prompt attention to this matter.</p>
+
+<p>Best regards,<br>
+<strong>The RentalEase Team</strong></p>
+
+<p style="font-size: 14px; color: #6b7280; margin-top: 20px;">
+    <strong>This is an automated reminder.</strong> If you have already made your payment, 
+    please disregard this email. It may take 24-48 hours for payments to reflect in our system.
+</p>
